@@ -70,7 +70,7 @@ const validateUpload = [
       return true;
     }),
   body("expiration")
-    .matches(/^(\d+ [smhdwy]|N)$/)
+    .matches(/^(\d+ [smhdwMy]|N)$/)
     .withMessage("Invalid expiration value"),
   handleValidationErrors,
 ];
