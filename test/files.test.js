@@ -110,7 +110,7 @@ describe("download", () => {
       const res = await owner.decrypt(file.id, shares);
       assert.equal(res.status, 200);
       assert.equal(res.data.toString(), CONTENT);
-      assert.match(res.headers.get("content-disposition"), /attachment; filename="Report"/);
+      assert.match(res.headers.get("content-disposition"), /^attachment; filename=("?)Report\1$/);
     }
   });
 
