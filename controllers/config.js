@@ -22,6 +22,8 @@ module.exports = function (app) {
     helmet({
       contentSecurityPolicy: false,
       crossOriginEmbedderPolicy: false,
+      // Our own pages need a Referer, to return to the form after a refused request.
+      referrerPolicy: { policy: "same-origin" },
     }),
   );
 

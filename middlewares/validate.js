@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const { body, validationResult } = require("express-validator");
+const back = require("../helpers/back.js");
 
 function handleValidationErrors(req, res, next) {
   const errors = validationResult(req);
@@ -14,8 +15,8 @@ function handleValidationErrors(req, res, next) {
       .map((e) => e.msg)
       .join("; ");
     req.session.error = message;
-    // Express 5 no longer treats "back" specially; this is what it used to mean.
-    return res.status(400).redirect(req.get("Referrer") || "/");
+    // "/" sends signed-in users on to /home, which would use up the message unseen.
+    return res.redirect(back(req, req.user ? "/home" : "/"));
   }
   next();
 }
