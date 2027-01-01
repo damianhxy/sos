@@ -12,7 +12,7 @@ ciphertexts in `data/uploads/`. The site is not deployed.
 ## Run and check
 
 - Node: the version in `.node-version` (also the `engines` floor in `package.json`). On Docker
-  use a full Debian trixie image (e.g. `node:22.23.4-trixie`) or the repo's Alpine `Dockerfile`:
+  use a full Debian trixie image (e.g. `node:22.23.5-trixie`) or the repo's Alpine `Dockerfile`:
   bookworm's glibc is too old for better-sqlite3's prebuilt binary, and slim images lack the
   tools to build it from source (the Dockerfile installs them).
 - `npm ci --engine-strict`, then copy `.env.example` to `.env` and set `SESSION_SECRET` (for
