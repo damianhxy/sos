@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const { body, validationResult } = require("express-validator");
+const back = require("../helpers/back.js");
 
 function handleValidationErrors(req, res, next) {
   const errors = validationResult(req);
@@ -13,8 +14,11 @@ function handleValidationErrors(req, res, next) {
       .array()
       .map((e) => e.msg)
       .join("; ");
+    // A script shows the response itself; a redirect would repeat its PUT at the form's page.
+    if (req.xhr) return res.status(400).send(message);
     req.session.error = message;
-    return res.status(400).redirect("back");
+    // "/" sends signed-in users on to /home, which would use up the message unseen.
+    return res.redirect(back(req, req.user ? "/home" : "/"));
   }
   next();
 }
